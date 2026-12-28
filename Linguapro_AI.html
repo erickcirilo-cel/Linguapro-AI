@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaPro AI</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    .box { max-width: 680px; margin: 0 auto; background: #1e293b; padding: 20px; border-radius: 14px; }
+    button { background: #38bdf8; color: #0f172a; border: 0; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-right: 8px; }
+    #log { margin-top: 16px; white-space: pre-wrap; background: #0f172a; padding: 14px; border-radius: 10px; min-height: 120px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>LinguaPro AI</h1>
+    <p>Presiona hablar, di una frase en inglés y escucha la lectura del navegador.</p>
+    <button id="mic">Hablar en inglés</button>
+    <button id="say">Escuchar ejemplo</button>
+    <div id="log">Listo para practicar...</div>
+  </div>
+  <script>
+    const log = document.getElementById("log");
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    document.getElementById("say").onclick = () => {
+      const u = new SpeechSynthesisUtterance("I am practicing English every day.");
+      u.lang = "en-US";
+      speechSynthesis.speak(u);
+    };
+    document.getElementById("mic").onclick = () => {
+      if (!SpeechRec) { log.textContent = "Tu navegador no soporta reconocimiento de voz aquí."; return; }
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
+      rec.onresult = (e) => {
+        const text = e.results[0][0].transcript;
+        log.textContent = "Dijiste: " + text;
+      };
+      rec.start();
+    };
+  </script>
+</body>
+</html>
